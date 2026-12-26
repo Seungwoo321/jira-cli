@@ -1,0 +1,109 @@
+{
+  "version": "1.0.0",
+
+  "jira": {
+    "site": "https://your-domain.atlassian.net",
+    "project": "PROJ",
+    "boards": [
+      { "id": 1, "name": "My Board", "default": true }
+    ],
+
+    "fields": {
+      "default": [
+        "summary",
+        "status",
+        "assignee",
+        "reporter",
+        "issuetype",
+        "priority",
+        "parent",
+        "subtasks",
+        "created",
+        "updated",
+        "labels",
+        "description",
+        "comment"
+      ],
+      "list": [
+        "summary",
+        "status",
+        "assignee",
+        "issuetype",
+        "updated"
+      ],
+      "mapping": {
+        "sprint": "customfield_10007",
+        "startDate": "customfield_11802",
+        "storyPoints": "customfield_11804",
+        "epicLink": "customfield_10014"
+      }
+    },
+
+    "statusMapping": {
+      "todo": ["To Do", "Open", "Backlog", "해야 할 일"],
+      "in_progress": ["In Progress", "진행 중", "진행중"],
+      "in_review": ["In Review", "리뷰", "Review", "검토"],
+      "done": ["Done", "완료", "Closed", "Resolved", "배포됨"]
+    },
+
+    "statusTransitions": {
+      "todo": "To Do",
+      "in_progress": "In Progress",
+      "in_review": "In Review",
+      "done": "Done"
+    },
+
+    "priorities": {
+      "Highest": "1",
+      "High": "2",
+      "Medium": "3",
+      "Low": "4",
+      "Lowest": "5"
+    },
+
+    "linkTypes": ["Relates", "Blocks", "Duplicates"],
+
+    "qaBacklogSprintName": "QA Backlog"
+  },
+
+  "branch": {
+    "patterns": [
+      "^(?<type>feature|bugfix|hotfix|chore|fix|refactor)/(?<ticket>PROJ-\\d+)/(?<desc>.*)$",
+      "^(?<type>feature|bugfix|hotfix|chore|fix|refactor)/(?<ticket>PROJ-\\d+)$",
+      "^(?<ticket>PROJ-\\d+)/(?<desc>.*)$",
+      "^(?<ticket>PROJ-\\d+)$"
+    ],
+    "ticketRegex": "PROJ-\\d+",
+    "recommended": "feature/PROJ-1234/short-description"
+  },
+
+  "team": {
+    "members": [
+      {
+        "name": "홍길동",
+        "aliases": ["gildong"],
+        "github": "your-github-id",
+        "jira": "홍길동",
+        "accountId": "<accountId>"
+      },
+      {
+        "name": "김철수",
+        "aliases": ["chulsoo"],
+        "github": "teammate-github-id",
+        "jira": "김철수",
+        "accountId": "<accountId>"
+      }
+    ]
+  },
+
+  "defaults": {
+    "listLimit": 20,
+    "includeSubtasks": true,
+    "includeComments": 5
+  },
+
+  "list": {
+    "excludeStatuses": ["완료 (Done)"],
+    "includeStatuses": []
+  }
+}
