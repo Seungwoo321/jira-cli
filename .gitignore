@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+tmp/
+.local/
+
+# 실제 시크릿 토큰이 든 로컬 config — 절대 커밋 금지
+jira-cli.config.json
+
+.env.*
+!.env.example
+.DS_Store
