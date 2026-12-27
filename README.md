@@ -4,7 +4,7 @@ Jira Cloud의 이슈와 스프린트를 터미널에서 관리합니다. Node.js
 
 ## 시작하기
 
-개발 환경은 Node.js 22.12 이상 또는 24 LTS를 권장합니다.
+개발과 빌드에는 `.nvmrc`에 지정한 Node.js 26 LTS와 해당 버전에 포함된 npm을 사용합니다. nvm 사용자는 저장소 루트에서 `nvm install`로 개발 버전을 설치하고 선택할 수 있습니다. 빌드된 CLI는 Node.js 20 이상에서 실행할 수 있습니다.
 
 ```sh
 npm ci
@@ -49,8 +49,13 @@ node dist/cli.js my-sprint --json
 
 ## 검증
 
+`npm run typecheck`는 개발용 Node.js 26 타입과 별도로 Node.js 20 타입 별칭(`@node20/node`)을 사용해 소스를 한 번 더 검사합니다. 두 번째 검사에서 최신 Node.js 전용 API 사용을 확인합니다.
+
 ```sh
 npm run typecheck
 npm test
 npm run build
+npm run smoke
 ```
+
+`npm run smoke`는 빌드된 CLI의 도움말과 모의 응답을 사용한 `whoami` 출력을 검사합니다. 실제 Jira 설정이나 토큰은 필요 없습니다. 최소 버전 검증은 같은 빌드 결과에 대해 Node.js 20.0.0으로 `node test/smoke.mjs`를 실행합니다.

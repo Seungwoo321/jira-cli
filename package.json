@@ -15,11 +15,13 @@
     "build": "tsc",
     "dev": "tsx src/cli.ts",
     "start": "node dist/cli.js",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit --typeRoots ./node_modules/@node20",
+    "smoke": "node test/smoke.mjs",
     "test": "vitest run"
   },
   "devDependencies": {
-    "@types/node": "^22",
+    "@node20/node": "npm:@types/node@20.8.10",
+    "@types/node": "^26.6.12",
     "tsx": "^4",
     "typescript": "^5.6",
     "vitest": "^4.1.12"
